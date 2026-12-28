@@ -3,7 +3,7 @@
   "orgId": "88855afc-7ea3-48bd-929d-9fd7eda59aba",
   "cases": ["gauge-evals/pr/**/*.md"],
   "checks": {
-    "paths": ["gauge-agents/**", "gauge-chat/**"]
+    "paths": ["gauge-agents/**", "gauge-chat/**", "agent-experience-playbook/**"]
   },
   "inputs": {
     "gauge-agents": {
@@ -15,6 +15,11 @@
       "type": "skill",
       "source": { "type": "git" },
       "path": "gauge-chat"
+    },
+    "agent-experience-playbook": {
+      "type": "skill",
+      "source": { "type": "git" },
+      "path": "agent-experience-playbook"
     }
   }
 }
