@@ -18,16 +18,22 @@ Useful commands, with the user's own URLs:
 
 ```sh
 curl -sL -o page.html -w '%{http_code} %{size_download} %{url_effective}\n' "$URL"
-curl -sL -o /dev/null -w '%{http_code} %{content_type}\n' "$URL.md"
+curl -sL -o /dev/null -w '%{http_code} %{content_type}\n' "$MD_URL"
 curl -sL -o /dev/null -w '%{http_code} %{content_type}\n' -H 'Accept: text/markdown' "$URL"
 ```
+
+`MD_URL` is the page path without a trailing slash, plus `.md`:
+`https://example.com/docs/` becomes `https://example.com/docs.md`. For the
+homepage, use `https://example.com/index.md`. Never append `.md` to a bare domain.
+
+"User decides" marks a decision to get from the user before making that fix.
 
 ## 1. Serve a markdown version of every page
 
 24.5% of docs fetches were explicit `.md` URLs. HTML spends tokens on navigation
 and scripts.
 
-- **Check:** the key pages return `text/markdown` at their URL plus `.md`, and for
+- **Check:** the key pages return `text/markdown` at their `.md` URL, and for
   `Accept: text/markdown`.
 - **Fix:** convert every page automatically, not only the main ones. Use what the
   docs platform already provides, or
@@ -55,10 +61,10 @@ connect immediately.
 - **Check:** follow the quickstart from no account to a first call. Note every
   step that needs a browser, an email, or a card. Do not create real accounts
   without approval.
-- **Fix:** add a CLI command or API endpoint that creates a rate-limited free
-  account and returns a working key. Include enough usage for a prototype, such as
+- **Fix:** recommend a CLI command or API endpoint that creates a rate-limited free
+  account and returns a working key, and build it only after approval. Suggest enough usage for a prototype, such as
   about $1 of credit. Document the flow in the quickstart, docs, and `llms.txt`.
-- **User decides:** limits, abuse controls, and how a person later claims the
+- **User decides:** whether to add this flow, its limits and abuse controls, and how a person later claims the
   account.
 
 ## 4. Make 404 pages and API errors say what to do next
@@ -197,8 +203,9 @@ coding agents and `curl`.
 - **Check:** read `robots.txt`. Fetch the docs with `curl` and with a real coding
   agent's fetch tool, and look for 403s or challenge pages. A `curl` request with a
   copied user agent does not prove that the real agent gets through.
-- **Fix:** allow AI search, AI user, and coding-agent user agents on the public
-  pages the team wants read. Add a narrow firewall rule for them on those paths.
+- **Fix:** propose the exact `robots.txt` change and a narrow firewall rule that
+  allow AI search, AI user, and coding-agent user agents on the public pages the
+  team wants read. Apply them only after approval.
 - **User decides:** the bot policy, including training crawlers. User agents can be
   faked, so keep rate limits and never relax protection on login, account, or API
   routes.
